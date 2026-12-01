@@ -5239,6 +5239,19 @@ class MultiRobotSimulationCore:
         """Return True if the simulation is currently paused."""
         return self._simulation_paused
 
+    def request_pacing_rebase(self) -> None:
+        """Have the run loop start its real-time pacing afresh before its next step.
+
+        The run loop paces steps against the wall clock from a baseline. When
+        the simulation thread is blocked for a while outside :meth:`pause` and
+        :meth:`resume`, for example by an event handler that waits, the loop
+        would count that time as lag and step without sleeping until it had
+        caught up. Call this once the wait is over: the loop then discards its
+        baseline, as it does after a pacing change. Safe to call from the
+        simulation thread or another thread.
+        """
+        self._pacing_rebase_requested = True
+
     def step_once(self, return_profiling: bool = False) -> Optional[Dict[str, Any]]:
         """
         Execute one simulation step.
