@@ -82,6 +82,38 @@ PRE_COMMIT_HOME=/tmp/pbf-pre-commit pre-commit run --all-files --show-diff-on-fa
 pytest tests/ -q --tb=short --cov=pybullet_fleet --cov-report=term-missing --cov-fail-under=75
 ```
 
+## Licensing
+
+PyBulletFleet is Apache-2.0 and is meant to be usable for commercial work.
+Check licenses whenever you add a dependency, a model or an asset.
+
+- **Dependencies.** Runtime dependencies and optional extras must have
+  licenses that allow commercial use and are compatible with Apache-2.0
+  (MIT, BSD, Apache-2.0, zlib, PSF, unmodified MPL-2.0). No GPL/AGPL/SSPL
+  libraries in-process, no CC-BY-NC or CC-BY-ND data, no unknown or
+  proprietary licenses.
+- **The CI license check covers only `pip install -e .`.** When you add or
+  change an optional extra, install it and review `pip-licenses` yourself.
+- **Known extra caveat: `recording`.** PyAV wheels bundle FFmpeg with the
+  GPL x264/x265 encoders. Local use is fine. Do not ship this extra in
+  redistributed images or packages without a GPL and H.264/H.265 patent
+  review; GIF output has no such issue.
+- **Robot models.** Check the license before adding a model to
+  `KNOWN_MODELS`, an example, the docs or `docs/media`. `robot_descriptions`
+  exposes `license_spdx` for every description; reject NC, ND and GPL
+  licenses. Known issue: `tiago` resolves to `tiago_description`, which is
+  CC-BY-NC-ND-3.0; `tiago_official_description` (Apache-2.0) is the
+  commercial-safe alternative. For UR models, prefer UR5e/UR10e; meshes of
+  newer UR models use a UR-specific license.
+- **Bundled assets.** Files under `pybullet_fleet/robots/`, `mesh/`,
+  `examples/assets/` and `tests/fixtures/` must be original or permissively
+  licensed, with source and license recorded next to the file. Models
+  downloaded at runtime (Gazebo Fuel, `robot_descriptions`, ROS packages)
+  are not vendored; check their licenses before bundling them or publishing
+  renders of them.
+- **Copied code.** Copy code from other projects only under a compatible
+  license; keep its copyright notice and name the source in the file header.
+
 ## Environment Notes
 
 The normal CI install is `pip install -e ".[dev]"`. Optional extras such as
