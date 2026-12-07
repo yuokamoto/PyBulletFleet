@@ -172,6 +172,12 @@ agent = Agent.from_urdf(urdf_path="panda", pose=Pose.from_xyz(0, 0, 0), sim_core
 
 Run `pybullet-fleet examples --copy ./examples && python ./examples/models/resolve_model_demo.py --list` to see all registered models and their availability.
 
+> **Model licenses.** Models from `pybullet_data`, ROS packages and
+> `robot_descriptions` are not part of PyBulletFleet and keep their own
+> licenses. Check them before commercial use. In particular, `tiago`
+> currently resolves to `tiago_description`, which is CC-BY-NC-ND-3.0
+> (non-commercial).
+
 ## Documentation
 
 📖 **Full documentation:** [Read the Docs](https://pybulletfleet.readthedocs.io)
@@ -210,3 +216,12 @@ Install pre-commit hooks for automatic formatting and linting on commit:
 pip install pre-commit
 pre-commit install
 ```
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE).
+
+Third-party models and optional extras keep their own licenses: see the
+model note in [Robot Models](#robot-models), and note that the `recording`
+extra installs PyAV, whose wheels bundle GPL-licensed FFmpeg encoders.
+Contributor rules are in [AGENTS.md](AGENTS.md#licensing).

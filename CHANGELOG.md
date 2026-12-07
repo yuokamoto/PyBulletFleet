@@ -14,6 +14,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   handler that waits), the run loop starts its real-time pacing afresh instead
   of stepping unpaced to catch up.
 
+### Documentation
+
+- Document license rules for dependencies, optional extras, robot models and
+  assets (README "License" section and AGENTS.md "Licensing"), including the
+  non-commercial license of the `tiago` model from `robot_descriptions` and
+  the GPL encoders bundled with the `recording` extra.
+
 ## v0.9.0 (2026-11-08)
 
 ### Added
